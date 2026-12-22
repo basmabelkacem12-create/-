@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الأستاذة ابتسام بلقاسم | لغة عربية - تعليم متوسط</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        blushBg: '#FFF5F7',
+                        petalSoft: '#FDF2F4',
+                        rosePrimary: '#E11D48',
+                        roseVivid: '#F43F5E',
+                        roseLight: '#FB7185',
+                        roseDeep: '#BE123C',
+                        roseTint: '#FFE4E6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #FFF5F7;
+            color: #3F1D2E;
+            background-image: radial-gradient(#FBCFE8 0.9px, transparent 0.9px);
+            background-size: 32px 32px;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDF2F4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F43F5E;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #BE123C;
+        }
+        .level-tab.active {
+            background: linear-gradient(135deg, #E11D48, #F43F5E);
+            color: #FFFFFF;
+            box-shadow: 0 6px 16px rgba(225, 29, 72, 0.28);
+            border-color: transparent;
+        }
+        .floral-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+        }
+        @keyframes floatPetal {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(6deg); }
+        }
+        .petal-float {
+            animation: floatPetal 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-white/92 backdrop-blur-md border-b border-rose-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand with Floral SVG Icon -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-roseVivid to-roseDeep text-white flex items-center justify-center shadow-md shadow-rose-200 group-hover:scale-105 transition-transform">
+                        <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 10C37 18 46 18 46 28C46 36 39 42 32 42C25 42 18 36 18 28C18 18 27 18 32 10Z" fill="#FFF1F2"/>
+                            <path d="M32 18C35.5 23 41 24 41 30C41 35 37 38 32 38C27 38 23 35 23 30C23 24 28.5 23 32 18Z" fill="#FB7185"/>
+                            <circle cx="32" cy="30" r="4.5" fill="#BE123C"/>
+                            <path d="M32 42V55" stroke="#FFF1F2" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M32 49C26 49 22 46 20 42C25 42 29 44 32 49Z" fill="#FECDD3"/>
+                            <path d="M32 49C38 49 42 46 44 42C39 42 35 44 32 49Z" fill="#FECDD3"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <h1 class="text-base sm:text-lg font-extrabold text-roseDeep">منصة الأستاذة ابتسام بلقاسم</h1>
+                        <p class="text-xs text-rose-500 font-semibold">لغة عربية • تعليم متوسط</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-700">
+                    <a href="#home" class="hover:text-rosePrimary transition-colors">الرئيسية</a>
+                    <a href="#free-section" class="hover:text-rosePrimary transition-colors">القسم المجاني</a>
+                    <a href="#videos-section" class="hover:text-rosePrimary transition-colors">فيديوهات مجانية</a>
+                    <a href="#stories-section" class="hover:text-rosePrimary transition-colors">قصص تعليمية</a>
+                    <a href="#store-section" class="hover:text-rosePrimary transition-colors">المتجر الرقمي</a>
+                    <a href="#faq-section" class="hover:text-rosePrimary transition-colors">أسئلة وأجوبة</a>
+                    <a href="#quiz-section" class="hover:text-rosePrimary transition-colors">اختبار تفاعلي</a>
+                </nav>
+
+                <!-- Search & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#store-section" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-roseTint text-roseDeep hover:bg-rosePrimary hover:text-white text-xs font-bold transition-colors">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        المتجر الرقمي
+                    </a>
+                    <button id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-xl bg-roseTint text-roseDeep hover:bg-rosePrimary hover:text-white transition-colors" aria-label="القائمة">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden lg:hidden pb-4 border-t border-rose-100 pt-3">
+                <nav class="flex flex-col gap-2 text-sm font-bold text-slate-700">
+                    <a href="#home" class="mobile-link p-2.5 rounded-xl hover:bg-rose-50 hover:text-rosePrimary">الرئيسية</a>
+                    <a href="#free-section" class="mobile-link p-2.5 rounded-xl hover:bg-rose-50 hover:text-rosePrimary">القسم المجاني</a>
+                    <a href="#videos-section" class="mobile-link p-2.5 rounded-xl hover:bg-rose-50 hover:text-rosePrimary">فيديوهات مجانية</a>
+                    <a href="#stories-section" class="mobile-link p-2.5 rounded-xl hover:bg-rose-50 hover:text-rosePrimary">قصص تعليمية</a>
+                    <a href="#store-section" class="mobile-link p-2.5 rounded-xl hover:bg-rose-50 hover:text-rosePrimary">المتجر الرقمي</a>
+                    <a href="#faq-section" class="mobile-link p-2.5 rounded-xl hover:bg-rose-50 hover:text-rosePrimary">أسئلة وأجوبة</a>
+                    <a href="#quiz-section" class="mobile-link p-2.5 rounded-xl hover:bg-rose-50 hover:text-rosePrimary">اختبار تفاعلي</a>
+                    <a href="#payment-guide" class="mobile-link p-2.5 rounded-xl hover:bg-rose-50 hover:text-rosePrimary">الدفع والطلب</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Floral Decorations -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-bl from-[#FFE4E6] via-[#FFF1F2] to-[#FCE7F3] border-b border-rose-200/70 py-14 lg:py-20">
+        <!-- Decorative Corner Rose SVG (Top Right) -->
+        <svg class="absolute -top-6 -right-8 w-52 h-52 sm:w-72 sm:h-72 opacity-40 pointer-events-none petal-float" viewBox="0 0 200 200" fill="none">
+            <path d="M120 30C140 50 175 45 170 85C165 115 135 125 110 115C85 105 80 75 95 55C105 42 112 36 120 30Z" fill="#FDA4AF"/>
+            <path d="M80 60C105 70 120 95 105 125C92 150 60 155 40 135C22 115 30 85 50 70C62 62 72 58 80 60Z" fill="#FBCFE8"/>
+            <circle cx="118" cy="82" r="24" fill="#FB7185" fill-opacity="0.65"/>
+            <circle cx="118" cy="82" r="11" fill="#E11D48" fill-opacity="0.5"/>
+            <path d="M110 115C90 140 65 155 30 170" stroke="#F43F5E" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.4"/>
+            <path d="M68 148C58 138 45 135 35 140C42 152 55 156 68 148Z" fill="#FDA4AF" fill-opacity="0.7"/>
+        </svg>
+
+        <!-- Decorative Corner Rose SVG (Bottom Left) -->
+        <svg class="absolute -bottom-8 -left-10 w-56 h-56 sm:w-72 sm:h-72 opacity-35 pointer-events-none" viewBox="0 0 200 200" fill="none">
+            <path d="M75 160C55 140 25 145 30 105C35 75 65 65 90 75C115 85 120 115 105 135C95 148 85 155 75 160Z" fill="#F9A8D4"/>
+            <circle cx="72" cy="112" r="26" fill="#FB7185" fill-opacity="0.6"/>
+            <circle cx="72" cy="112" r="12" fill="#BE123C" fill-opacity="0.45"/>
+            <path d="M90 75C115 55 140 42 175 30" stroke="#E11D48" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.35"/>
+            <path d="M125 56C135 66 150 68 160 62C152 50 138 48 125 56Z" fill="#FDA4AF" fill-opacity="0.75"/>
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-rose-200 text-roseDeep text-xs sm:text-sm font-bold shadow-sm mb-6">
+                <i class="fa-solid fa-spa text-roseVivid"></i>
+                فضاء اللغة العربية لتلاميذ وأساتذة التعليم المتوسط (1م - 4م BEM)
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight mb-5 max-w-4xl mx-auto">
+                إتقانٌ للّغة العربية،<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-l from-roseDeep via-rosePrimary to-roseLight">وتميّزٌ في شهادة التعليم المتوسط</span>
+            </h2>
+
+            <p class="text-slate-700 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-8">
+                مرحباً بكم في <strong>منصة الأستاذة ابتسام بلقاسم</strong>؛ يجمع هذا الفضاء بين الدروس المجانية المبسطة في القواعد والإعراب والبلاغة، وبين متجر رقمي يضم ملخصات ومذكرات جاهزة بصيغة PDF تُطلب عبر واتساب وتُدفع بسهولة عبر <strong>بريدي موب (BaridiMob)</strong>.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+                <a href="#free-section" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-l from-roseDeep to-roseVivid hover:opacity-95 text-white font-bold shadow-lg shadow-rose-300/60 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                    تصفح الدروس المجانية
+                </a>
+                <a href="#store-section" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-white hover:bg-rose-50 border-2 border-rose-200 text-roseDeep font-bold shadow-sm transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-file-pdf text-rosePrimary"></i>
+                    المتجر الرقمي (ملخصات ومذكرات)
+                </a>
+            </div>
+
+            <!-- Level Filter Pills -->
+            <div class="max-w-4xl mx-auto bg-white/85 backdrop-blur-md p-3 rounded-2xl shadow-md border border-rose-100">
+                <div class="flex flex-wrap items-center justify-center gap-2" id="levelTabs">
+                    <button data-level="all" class="level-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 bg-rose-50 border border-rose-100 hover:bg-rose-100 transition-all">
+                        الكل
+                    </button>
+                    <button data-level="1m" class="level-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 bg-rose-50 border border-rose-100 hover:bg-rose-100 transition-all">
+                        1 متوسط
+                    </button>
+                    <button data-level="2m" class="level-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 bg-rose-50 border border-rose-100 hover:bg-rose-100 transition-all">
+                        2 متوسط
+                    </button>
+                    <button data-level="3m" class="level-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 bg-rose-50 border border-rose-100 hover:bg-rose-100 transition-all">
+                        3 متوسط
+                    </button>
+                    <button data-level="4m" class="level-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 bg-rose-50 border border-rose-100 hover:bg-rose-100 transition-all">
+                        4 متوسط (BEM)
+                    </button>
+                    <button data-level="teachers" class="level-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 bg-rose-50 border border-rose-100 hover:bg-rose-100 transition-all">
+                        <i class="fa-solid fa-chalkboard-user ml-1"></i>ركن الأساتذة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Free Section -->
+    <section id="free-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="inline-flex items-center gap-1.5 text-rosePrimary font-bold text-sm bg-roseTint px-3 py-1 rounded-full mb-2">
+                    <i class="fa-solid fa-gift"></i> متاح مجاناً للجميع
+                </span>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">القسم المجاني الشامل في اللغة العربية</h3>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">الكتب المدرسية، دليل الأستاذ، الدروس والتحضيرات، وأفضل استراتيجيات التعلم النشط.</p>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="flex items-center bg-white rounded-2xl px-4 py-2.5 border border-rose-200 shadow-sm focus-within:ring-2 focus-within:ring-rosePrimary/25 focus-within:border-rosePrimary w-full md:w-72">
+                <i class="fa-solid fa-magnifying-glass text-rose-400 ml-2"></i>
+                <input id="searchInput" type="text" placeholder="ابحث عن كتاب، درس، أو دليل..." class="bg-transparent text-sm outline-none w-full text-slate-700 placeholder-slate-400">
+            </div>
+        </div>
+
+        <!-- Free Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2 mb-8" id="freeCategoryTabs">
+            <button data-cat="all" class="free-cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rosePrimary text-white shadow-sm transition-all">الكل</button>
+            <button data-cat="textbook" class="free-cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-roseDeep border border-rose-200 hover:bg-rose-50 transition-all">الكتب المدرسية</button>
+            <button data-cat="guide" class="free-cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-roseDeep border border-rose-200 hover:bg-rose-50 transition-all">دليل الأستاذ</button>
+            <button data-cat="lesson" class="free-cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-roseDeep border border-rose-200 hover:bg-rose-50 transition-all">الدروس والتحضيرات</button>
+            <button data-cat="strategy" class="free-cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-roseDeep border border-rose-200 hover:bg-rose-50 transition-all">الاستراتيجيات المجانية</button>
+        </div>
+
+        <div id="freeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- Free Videos Section -->
+    <section id="videos-section" class="bg-white/80 border-y border-rose-100 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1.5 text-rosePrimary font-bold text-xs sm:text-sm bg-roseTint px-3.5 py-1 rounded-full mb-3">
+                    <i class="fa-solid fa-circle-play"></i> مرئيات مجانية
+                </span>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">الفيديوهات التعليمية المجانية</h3>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">شروحات مرئية مبسطة في القواعد، الإعراب، البلاغة، ومنهجية الإجابة في الامتحانات.</p>
+            </div>
+            <div id="videosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Educational Stories Section -->
+    <section id="stories-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="inline-flex items-center gap-1.5 text-roseDeep font-bold text-xs sm:text-sm bg-roseTint px-3.5 py-1 rounded-full mb-3">
+                <i class="fa-solid fa-book-open"></i> قراءة هادفة وممتعة
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">قصص تعليمية وتربوية</h3>
+            <p class="text-slate-600 text-sm sm:text-base mt-2">قصص قصيرة معبرة تنمي الذوق اللغوي والقيم الأخلاقية لدى التلاميذ.</p>
+        </div>
+        <div id="storiesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- Floral Section Divider -->
+    <div class="max-w-5xl mx-auto px-4 flex items-center justify-center gap-4 opacity-80">
+        <div class="h-px bg-gradient-to-l from-rose-300 to-transparent flex-1"></div>
+        <svg class="w-10 h-10 text-roseVivid" viewBox="0 0 64 64" fill="currentColor">
+            <path d="M32 14C36 21 44 22 44 30C44 37 38 42 32 42C26 42 20 37 20 30C20 22 28 21 32 14Z" fill-opacity="0.3"/>
+            <circle cx="32" cy="30" r="6" fill="#E11D48"/>
+            <path d="M12 32C18 32 22 30 22 30C22 30 18 28 12 28C9 28 7 30 7 30C7 30 9 32 12 32Z" fill="#FB7185"/>
+            <path d="M52 32C46 32 42 30 42 30C42 30 46 28 52 28C55 28 57 30 57 30C57 30 55 32 52 32Z" fill="#FB7185"/>
+        </svg>
+        <div class="h-px bg-gradient-to-r from-rose-300 to-transparent flex-1"></div>
+    </div>
+
+    <!-- Paid Digital Products Store Section -->
+    <section id="store-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="inline-flex items-center gap-1.5 text-roseDeep font-bold text-xs sm:text-sm bg-roseTint px-3.5 py-1 rounded-full mb-3">
+                <i class="fa-solid fa-bag-shopping"></i> المتجر الرقمي • ملفات PDF عالية الجودة
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">ملخصات ومذكرات رقمية مدفوعة</h3>
+            <p class="text-slate-600 text-sm sm:text-base mt-2">
+                اطلب نسختك الرقمية بسهولة، ادفع عبر <strong>بريدي موب (BaridiMob)</strong>، واستلم الملف مباشرة عبر <strong>واتساب</strong>.
+            </p>
+        </div>
+
+        <div id="storeGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- BaridiMob & WhatsApp Payment Guide Section -->
+    <section id="payment-guide" class="bg-gradient-to-br from-white via-rose-50/70 to-pink-50 border-y border-rose-200/80 py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-roseTint text-roseDeep font-bold text-xs mb-3">طريقة الشراء والاستلام</span>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">كيف تشتري منتجاً رقمياً عبر بريدي موب وواتساب؟</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="bg-white rounded-2xl p-6 border border-rose-100 shadow-sm text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-roseTint text-rosePrimary font-extrabold text-2xl flex items-center justify-center mx-auto mb-4">1</div>
+                    <h4 class="font-extrabold text-slate-900 mb-2">اختر المنتج الرقمي</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">اضغط على زر <strong>"شراء وطلب عبر واتساب"</strong> في بطاقة الملخص أو الحقيبة التي تريدها.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-rose-100 shadow-sm text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-roseTint text-rosePrimary font-extrabold text-2xl flex items-center justify-center mx-auto mb-4">2</div>
+                    <h4 class="font-extrabold text-slate-900 mb-2">حوّل المبلغ عبر بريدي موب</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">انسخ رقم <strong>RIP</strong> الظاهر في نافذة الطلب وقم بتحويل السعر ثم التقط صورة لإيصال الدفع.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-rose-100 shadow-sm text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 font-extrabold text-2xl flex items-center justify-center mx-auto mb-4">3</div>
+                    <h4 class="font-extrabold text-slate-900 mb-2">أرسل الإيصال واستلم PDF</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">أرسل رسالة الطلب الجاهزة عبر واتساب مع إرفاق الإيصال، وسيصلك الملف فوراً بعد التأكيد.</p>
+                </div>
+            </div>
+
+            <!-- BaridiMob Highlight Box -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-rose-200 shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-yellow-500 text-slate-900 flex items-center justify-center text-2xl shadow-sm shrink-0">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-rosePrimary mb-1">حساب الدفع البريدي المعتمد • BaridiMob / الذهبية</div>
+                        <div class="text-lg sm:text-xl font-extrabold text-slate-900 font-mono tracking-wider" dir="ltr" id="mainRipDisplay">6280 7030 2535 0486</div>
+                        <p class="text-xs text-slate-500 mt-1">باسم الأستاذة: ابتسام بلقاسم • انسخ الرقم لإتمام التحويل وإرفاق الإيصال عبر واتساب</p>
+                    </div>
+                </div>
+                <button onclick="copyRip('6280 7030 2535 0486')" class="w-full md:w-auto px-6 py-3 rounded-xl bg-rosePrimary hover:bg-roseDeep text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm">
+                    <i class="fa-regular fa-copy"></i>
+                    نسخ رقم الحساب
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq-section" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-10">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-roseTint text-roseDeep font-bold text-xs mb-3">
+                <i class="fa-solid fa-circle-question"></i> استفسارات متكررة
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">أسئلة وأجوبة</h3>
+            <p class="text-slate-600 mt-2 text-sm sm:text-base">إجابات واضحة حول الطلب، الدفع، واستلام الملفات الرقمية.</p>
+        </div>
+        <div id="faqList" class="space-y-4">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- Interactive Arabic Quiz Section -->
+    <section id="quiz-section" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-10">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-roseTint text-roseDeep font-bold text-xs mb-3">
+                <i class="fa-solid fa-feather-pointed"></i> اختبر معلوماتك اللغوية
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">اختبار تفاعلي في اللغة العربية</h3>
+            <p class="text-slate-600 mt-2 text-sm sm:text-base">أسئلة ممتعة في الإعراب، البلاغة، والصرف مع تصحيح فوري.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-xl border border-rose-200 overflow-hidden">
+            <div class="bg-gradient-to-l from-roseDeep to-roseVivid text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2 font-bold text-sm sm:text-base">
+                    <i class="fa-solid fa-spa text-pink-200"></i>
+                    <span id="quizProgressText">السؤال 1 من 5</span>
+                </div>
+                <div class="text-xs sm:text-sm font-bold bg-white/20 px-3 py-1 rounded-full">
+                    النقطة: <span id="quizScoreBadge">0</span>
+                </div>
+            </div>
+            <div class="w-full h-2 bg-rose-100">
+                <div id="quizProgressBar" class="h-full bg-rosePrimary transition-all duration-300" style="width: 20%;"></div>
+            </div>
+            <div id="quizContent" class="p-6 sm:p-8">
+                <!-- Dynamic Quiz Content -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#2D1420] text-rose-100/80 pt-14 pb-8 border-t-4 border-rosePrimary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-rose-900/60">
+                <div>
+                    <div class="flex items-center gap-2 text-white font-extrabold text-lg mb-3">
+                        <i class="fa-solid fa-spa text-roseLight"></i>
+                        <span>منصة الأستاذة ابتسام بلقاسم</span>
+                    </div>
+                    <p class="text-sm leading-relaxed">
+                        منصة تربوية متخصصة في مادة اللغة العربية لتلاميذ وأساتذة التعليم المتوسط في الجزائر.
+                    </p>
+                    <div class="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold">
+                        <i class="fa-solid fa-credit-card"></i> الدفع متاح عبر بريدي موب (BaridiMob)
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-3">أقسام المنصة</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#free-section" class="hover:text-roseLight transition-colors">القسم المجاني</a></li>
+                        <li><a href="#videos-section" class="hover:text-roseLight transition-colors">الفيديوهات المجانية</a></li>
+                        <li><a href="#stories-section" class="hover:text-roseLight transition-colors">القصص التعليمية</a></li>
+                        <li><a href="#store-section" class="hover:text-roseLight transition-colors">المتجر الرقمي (PDF)</a></li>
+                        <li><a href="#faq-section" class="hover:text-roseLight transition-colors">أسئلة وأجوبة</a></li>
+                        <li><a href="#quiz-section" class="hover:text-roseLight transition-colors">الاختبار التفاعلي</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-3">التواصل والطلب السريع</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li class="flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                            <span dir="ltr">+213 XXXXXXXXX</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-envelope text-roseLight"></i>
+                            <span>contact@ibtisam-arabic.dz</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-brands fa-facebook text-sky-400"></i>
+                            <span>الأستاذة ابتسام بلقاسم للغة العربية</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 text-center text-xs sm:text-sm text-rose-200/60">
+                © 2026 منصة الأستاذة ابتسام بلقاسم — جميع الحقوق محفوظة 🌸
+            </div>
+        </div>
+    </footer>
+
+    <!-- Free Lesson Preview Modal -->
+    <div id="lessonModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-rose-100">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-rose-100 bg-rose-50/70">
+                <div>
+                    <span id="lessonModalTag" class="text-xs font-bold text-roseDeep bg-white px-2.5 py-1 rounded-lg border border-rose-200"></span>
+                    <h4 id="lessonModalTitle" class="text-lg font-extrabold text-slate-900 mt-1"></h4>
+                </div>
+                <button onclick="closeLessonModal()" class="w-9 h-9 rounded-full bg-white hover:bg-rose-100 text-roseDeep flex items-center justify-center transition-colors border border-rose-200">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="aspect-video rounded-2xl bg-gradient-to-br from-rose-900 via-roseDeep to-pink-700 flex flex-col items-center justify-center text-white relative overflow-hidden mb-5">
+                    <div class="w-16 h-16 rounded-full bg-white/25 backdrop-blur-sm flex items-center justify-center text-2xl shadow-lg cursor-pointer hover:scale-110 transition-transform" onclick="showToast('هذه معاينة للدرس المرئي؛ يمكنك ربط رابط فيديو يوتيوب لاحقاً')">
+                        <i class="fa-solid fa-play mr-1"></i>
+                    </div>
+                    <p class="mt-4 text-sm text-rose-100 font-semibold">معاينة الدرس المجاني</p>
+                </div>
+                <div class="bg-rose-50/60 border border-rose-100 rounded-2xl p-4">
+                    <h5 class="font-bold text-roseDeep text-sm mb-2"><i class="fa-solid fa-lightbulb ml-1"></i>خلاصة الدرس السريعة:</h5>
+                    <p id="lessonModalContent" class="text-slate-700 text-sm leading-relaxed"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BaridiMob & WhatsApp Order Modal -->
+    <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-rose-200 my-auto">
+            <div class="bg-gradient-to-l from-roseDeep to-roseVivid text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2 font-extrabold text-base">
+                    <i class="fa-brands fa-whatsapp text-xl text-emerald-300"></i>
+                    <span>تأكيد الطلب والدفع عبر بريدي موب</span>
+                </div>
+                <button onclick="closeOrderModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <!-- Selected Product Info -->
+                <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold text-rose-500">المنتج المختار:</span>
+                        <h4 id="orderProductName" class="font-extrabold text-slate-900 text-sm sm:text-base"></h4>
+                    </div>
+                    <div id="orderProductPrice" class="shrink-0 px-3 py-1.5 rounded-xl bg-rosePrimary text-white font-extrabold text-sm"></div>
+                </div>
+
+                <!-- BaridiMob RIP Copy Box -->
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                    <div class="text-xs font-bold text-amber-800 mb-1.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-wallet"></i>
+                        قم بتحويل المبلغ عبر BaridiMob إلى رقم الحساب التالي:
+                    </div>
+                    <div class="flex items-center justify-between gap-2 bg-white border border-amber-200 rounded-xl px-3 py-2">
+                        <span class="font-mono font-extrabold text-slate-900 text-sm tracking-wider" dir="ltr">6280 7030 2535 0486</span>
+                        <button type="button" onclick="copyRip('6280 7030 2535 0486')" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-colors">
+                            نسخ الرقم
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Buyer Form -->
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">الاسم واللقب *</label>
+                        <input id="buyerName" type="text" placeholder="مثال: سارة بن علي" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 focus:border-rosePrimary focus:ring-2 focus:ring-rosePrimary/20 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">المستوى الدراسي / الصفة *</label>
+                        <select id="buyerLevel" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 focus:border-rosePrimary focus:ring-2 focus:ring-rosePrimary/20 outline-none text-sm bg-white">
+                            <option value="1 متوسط">تلميذ - 1 متوسط</option>
+                            <option value="2 متوسط">تلميذ - 2 متوسط</option>
+                            <option value="3 متوسط">تلميذ - 3 متوسط</option>
+                            <option value="4 متوسط (BEM)" selected>تلميذ - 4 متوسط (BEM)</option>
+                            <option value="أستاذ(ة) لغة عربية">أستاذ(ة) لغة عربية</option>
+                            <option value="ولي أمر">ولي أمر</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">مرجع العملية أو ملاحظة (اختياري)</label>
+                        <input id="buyerNote" type="text" placeholder="مثال: تم التحويل الآن وسأرفق الصورة" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 focus:border-rosePrimary focus:ring-2 focus:ring-rosePrimary/20 outline-none text-sm">
+                    </div>
+                </div>
+
+                <button onclick="sendWhatsAppOrder()" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-200 transition-all">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    إرسال الطلب وإيصال الدفع عبر واتساب
+                </button>
+                <p class="text-[11px] text-center text-slate-500">سيتم فتح محادثة واتساب برسالة جاهزة لتقوم بإرفاق صورة إيصال بريدي موب.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 bg-[#2D1420] text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-bold border border-rose-400/40">
+        <i class="fa-solid fa-circle-check text-roseLight"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <script>
+        // Config (غيّر رقم الواتساب هنا لرقمك الحقيقي)
+        const TEACHER_WHATSAPP = '213XXXXXXXXX';
+        const PAYMENT_ACCOUNT = '6280 7030 2535 0486';
+
+        // Free Arabic Resources Data (Textbooks, Teacher Guides, Lessons, Strategies)
+        const freeLessons = [
+            // Textbooks
+            {
+                id: 1, level: '1m', cat: 'textbook', levelLabel: '1 متوسط', category: 'الكتاب المدرسي',
+                title: 'الكتاب المدرسي للغة العربية - سنة أولى متوسط',
+                desc: 'النسخة الرقمية الرسمية للكتاب المدرسي لمتابعة النصوص والأنشطة.',
+                notes: 'يمكنك ربط رابط تحميل الكتاب المدرسي PDF مباشرة هنا عند النشر.'
+            },
+            {
+                id: 2, level: '2m', cat: 'textbook', levelLabel: '2 متوسط', category: 'الكتاب المدرسي',
+                title: 'الكتاب المدرسي للغة العربية - سنة ثانية متوسط',
+                desc: 'جميع المقاطع التعليمية، فهم المنطوق، والنصوص القرائية للسنة الثانية.',
+                notes: 'مرجع أساسي للتلميذ والأستاذ لمتابعة البرنامج السنوي.'
+            },
+            {
+                id: 3, level: '3m', cat: 'textbook', levelLabel: '3 متوسط', category: 'الكتاب المدرسي',
+                title: 'الكتاب المدرسي للغة العربية - سنة ثالثة متوسط',
+                desc: 'النسخة الرسمية الكاملة لمادة اللغة العربية للسنة الثالثة متوسط.',
+                notes: 'مرتب حسب المقاطع الثمانية المعتمدة في المنهاج.'
+            },
+            {
+                id: 4, level: '4m', cat: 'textbook', levelLabel: '4 متوسط (BEM)', category: 'الكتاب المدرسي',
+                title: 'الكتاب المدرسي للغة العربية - سنة رابعة متوسط',
+                desc: 'المرجع الرسمي للتحضير لشهادة التعليم المتوسط (BEM).',
+                notes: 'يضم النصوص الأدبية والوضعية الإدماجية والتدريبات اللغوية.'
+            },
+            // Teacher Guides
+            {
+                id: 5, level: '1m', cat: 'guide', levelLabel: '1 متوسط', category: 'دليل الأستاذ',
+                title: 'دليل الأستاذ في اللغة العربية - سنة أولى متوسط',
+                desc: 'توجيهات منهجية وإجابات نموذجية لأنشطة الكتاب المدرسي.',
+                notes: 'يساعد الأستاذ في تسيير الحصص وبناء الوضعيات التعلمية.'
+            },
+            {
+                id: 6, level: '2m', cat: 'guide', levelLabel: '2 متوسط', category: 'دليل الأستاذ',
+                title: 'دليل الأستاذ في اللغة العربية - سنة ثانية متوسط',
+                desc: 'شرح بيداغوجي للمقاربة بالكفاءات وكيفية تقويم المتعلمين.',
+                notes: 'يحتوي على نصوص فهم المنطوق وتوجيهات التحضير.'
+            },
+            {
+                id: 7, level: '3m', cat: 'guide', levelLabel: '3 متوسط', category: 'دليل الأستاذ',
+                title: 'دليل الأستاذ في اللغة العربية - سنة ثالثة متوسط',
+                desc: 'المرجع المنهجي الرسمي لأساتذة اللغة العربية للسنة الثالثة.',
+                notes: 'يتضمن المخططات وتوجيهات تناول الظاهرة اللغوية والبلاغية.'
+            },
+            {
+                id: 8, level: '4m', cat: 'guide', levelLabel: '4 متوسط (BEM)', category: 'دليل الأستاذ',
+                title: 'دليل الأستاذ في اللغة العربية - سنة رابعة متوسط',
+                desc: 'التوجيهات الرسمية للتحضير الفعّال لامتحان شهادة التعليم المتوسط.',
+                notes: 'يعين الأستاذ على ضبط مؤشرات الكفاءة وشبكات التقييم.'
+            },
+            // Lessons & Preparations
+            {
+                id: 9, level: '1m', cat: 'lesson', levelLabel: '1 متوسط', category: 'دروس وتحضيرات',
+                title: 'تحضير دروس ومقاطع السنة الأولى متوسط + القواعد',
+                desc: 'الفاعل ونائب الفاعل وعلامات الإعراب مع أفكار أساسية ومغزى عام.',
+                notes: 'الفاعل اسم مرفوع يدل على من قام بالفعل، ونائب الفاعل يحل محله عند بناء الفعل للمجهول.'
+            },
+            {
+                id: 10, level: '2m', cat: 'lesson', levelLabel: '2 متوسط', category: 'دروس وتحضيرات',
+                title: 'تحضير دروس السنة الثانية: المقصور والمنقوص',
+                desc: 'التمييز بين الاسم المقصور والمنقوص وحالات تقدير الحركات.',
+                notes: 'تقدر جميع الحركات على المقصور للتعذر، والضمة والكسرة على المنقوص للثقل.'
+            },
+            {
+                id: 11, level: '3m', cat: 'lesson', levelLabel: '3 متوسط', category: 'دروس وتحضيرات',
+                title: 'تحضير دروس السنة الثالثة: التشبيه والاستعارة',
+                desc: 'أبسط طريقة لاستخراج الصور البيانية وشرح أثرها البلاغي.',
+                notes: 'التشبيه البليغ ما حُذفت أداته ووجه شبهه، والاستعارة المكنية ما حُذف فيها المشبه به.'
+            },
+            {
+                id: 12, level: '4m', cat: 'lesson', levelLabel: '4 متوسط (BEM)', category: 'دروس وتحضيرات',
+                title: 'مراجعة الجمل التي لها محل من الإعراب (BEM)',
+                desc: 'الجملة الواقعة مفعولاً به ونعتاً وحالاً ومضافاً إليه.',
+                notes: 'قاعدة ذهبية: الجمل بعد النكرات صفات، وبعد المعارف أحوال!'
+            },
+            // Free Strategies
+            {
+                id: 13, level: 'teachers', cat: 'strategy', levelLabel: 'استراتيجية مجانية', category: 'استراتيجيات التعلم النشط',
+                title: 'استراتيجية (فكّر - زاوج - شارك) في حصة القواعد',
+                desc: 'طريقة تفاعلية تجعل التلاميذ يستنتجون القاعدة النحوية بأنفسهم.',
+                notes: 'يُعطى التلميذ دقيقة للتفكير الفردي، ثم دقيقتين للمناقشة مع زميله، ثم يشارك الحل مع القسم.'
+            },
+            {
+                id: 14, level: 'teachers', cat: 'strategy', levelLabel: 'استراتيجية مجانية', category: 'استراتيجيات التعلم النشط',
+                title: 'استراتيجية الخريطة الذهنية لتلخيص الدروس',
+                desc: 'كيف تحول درس الإعراب أو البلاغة إلى خريطة بصرية سهلة الحفظ.',
+                notes: 'ضع العنوان الرئيسي في المنتصف وتفرّع منه بالقواعد والأمثلة باستخدام الألوان.'
+            },
+            {
+                id: 15, level: 'teachers', cat: 'strategy', levelLabel: 'استراتيجية مجانية', category: 'استراتيجيات التعلم النشط',
+                title: 'استراتيجية (أعواد المثلجات) للتحفيز العادل',
+                desc: 'ضمان مشاركة جميع تلاميذ القسم في الإجابة دون احتكار من المجتهدين فقط.',
+                notes: 'تكتب أسماء التلاميذ على أعواد خشبية ويتم السحب العشوائي أثناء طرح الأسئلة.'
+            }
+        ];
+
+        // Paid Digital Products Store Data (Updated Prices & Items)
+        const storeProducts = [
+            {
+                id: 101, level: '1m', levelLabel: 'سنة أولى متوسط',
+                title: 'حقيبة المذكرات - سنة أولى متوسط',
+                desc: 'مذكرات تربوية نموذجية كاملة ومرتبة لجميع المقاطع وفق المنهاج الرسمي، جاهزة للطباعة والتعديل.',
+                price: 2000, badge: 'للأساتذة'
+            },
+            {
+                id: 102, level: '2m', levelLabel: 'سنة ثانية متوسط',
+                title: 'حقيبة المذكرات - سنة ثانية متوسط',
+                desc: 'مذكرات شاملة ومفصلة لجميع أنشطة اللغة العربية للسنة الثانية متوسط وفق المقاربة بالكفاءات.',
+                price: 2000, badge: 'للأساتذة'
+            },
+            {
+                id: 103, level: '3m', levelLabel: 'سنة ثالثة متوسط',
+                title: 'حقيبة المذكرات - سنة ثالثة متوسط',
+                desc: 'مذكرات احترافية لجميع المقاطع والظواهر اللغوية والبلاغية للسنة الثالثة متوسط.',
+                price: 2000, badge: 'للأساتذة'
+            },
+            {
+                id: 104, level: '4m', levelLabel: 'سنة رابعة متوسط (BEM)',
+                title: 'حقيبة المذكرات - سنة رابعة متوسط',
+                desc: 'حقيبة كاملة للأساتذة تشمل جميع المذكرات ووضعيات التقويم للتحضير لشهادة التعليم المتوسط.',
+                price: 2000, badge: 'الأكثر طلباً'
+            },
+            {
+                id: 105, level: 'all', levelLabel: 'جميع المستويات',
+                title: 'كتاب البلاغة الجامع في البلاغة',
+                desc: 'مرجع شامل ومبسط لعلوم البلاغة (البيان، البديع، والمعاني) مع أمثلة تطبيقية وشرح وافٍ.',
+                price: 1000, badge: 'مرجع بلاغي'
+            },
+            {
+                id: 106, level: 'all', levelLabel: '1 إلى 4 متوسط',
+                title: 'نماذج فروض واختبارات محلولة',
+                desc: 'مجموعة منتقاة من الفروض والاختبارات الفصلية مرفقة بالتصحيح النموذجي وسلالم التنقيط.',
+                price: 500, badge: 'جاهز للطباعة'
+            },
+            {
+                id: 107, level: 'teachers', levelLabel: 'إصدار خاص',
+                title: 'كتب من تأليف الأستاذة بلقاسم ابتسام في مجال التعليم',
+                desc: 'مؤلفات تربوية وبيداغوجية تطبيقية في طرق التدريس الحديثة وإدارة الصف واستراتيجيات التعلم.',
+                price: 2000, badge: 'تأليف الأستاذة'
+            },
+            {
+                id: 108, level: 'all', levelLabel: 'إصدار خاص',
+                title: 'كتب من تأليف الأستاذة بلقاسم ابتسام في مجال المطالعة',
+                desc: 'إصدارات أدبية وتربوية مشوقة تهدف إلى تنمية حب القراءة وإثراء الرصيد اللغوي.',
+                price: 1000, badge: 'تأليف الأستاذة'
+            }
+        ];
+
+        // Free Videos Data
+        const freeVideos = [
+            { title: 'أسهل طريقة لإتقان الإعراب من الصفر', level: '1م - 4م', duration: '12:40' },
+            { title: 'الفرق بين الاستعارة المكنية والتصريحية', level: '3م - 4م', duration: '09:15' },
+            { title: 'كيف تكتب وضعية إدماجية بالعلامة الكاملة؟', level: '4 متوسط BEM', duration: '15:20' },
+            { title: 'مراجعة سريعة للصور البيانية والمحسنات البديعية', level: 'متوسط', duration: '11:05' }
+        ];
+
+        // Educational Stories Data
+        const educationalStories = [
+            {
+                title: 'حكاية الحرف التائه والهمزة',
+                tag: 'قصة نحوية وإملائية',
+                summary: 'قصة لطيفة تروي مغامرة الهمزة في البحث عن كرسيها المناسب (الألف، الواو، الياء) لتثبيت قواعد الإملاء في ذهن التلميذ.'
+            },
+            {
+                title: 'بائع الكلمات الطيبة',
+                tag: 'قيمة تربوية',
+                summary: 'قصة قصيرة مؤثرة تعلم التلاميذ أثر الكلمة الحلوة وجمال التعبير الراقي في بناء العلاقات الصادقة.'
+            },
+            {
+                title: 'رحلة إلى مدينة الأفعال',
+                tag: 'قصة في الصرف',
+                summary: 'مغامرة خيالية يتعرف فيها البطل على أزمنة الفعل (الماضي، المضارع، الأمر) وعلامات بناء كل واحد منها.'
+            }
+        ];
+
+        // FAQ Data
+        const faqItems = [
+            {
+                q: 'كيف أشتري منتجاً رقمياً وأستلمه؟',
+                a: 'اختر المنتج من المتجر الرقمي، انسخ رقم حساب الدفع البريدي (6280 7030 2535 0486)، حوّل المبلغ عبر بريدي موب، ثم اضغط على زر إرسال الطلب عبر واتساب وأرفق صورة الإيصال.'
+            },
+            {
+                q: 'كم يستغرق استلام الملف بعد الدفع؟',
+                a: 'يتم التحقق من الإيصال وإرسال رابط أو ملف PDF مباشرة عبر واتساب في أقرب وقت ممكن بعد التأكيد.'
+            },
+            {
+                q: 'هل حقائب المذكرات قابلة للطباعة والتعديل؟',
+                a: 'نعم، حقائب المذكرات مصممة بدقة عالية وتناسب متطلبات الأساتذة والطباعة المباشرة.'
+            },
+            {
+                q: 'هل الكتب المدرسية ودليل الأستاذ مجانية بالكامل؟',
+                a: 'نعم، جميع محتويات القسم المجاني (الكتب المدرسية، دليل الأستاذ، الدروس، الاستراتيجيات، الفيديوهات، والقصص) متاحة مجاناً للجميع.'
+            }
+        ];
+
+        // Interactive Arabic Quiz Data
+        const quizQuestions = [
+            {
+                q: 'ما نوع الصورة البيانية في قولنا: «العلمُ نورٌ»؟',
+                options: ['استعارة مكنية', 'تشبيه بليغ', 'كناية عن صفة', 'جناس تام'],
+                correct: 1,
+                exp: 'أحسنت! هذا تشبيه بليغ لأنه يحتوي على المشبه (العلم) والمشبه به (نور) فقط دون أداة أو وجه شبه.'
+            },
+            {
+                q: 'ما إعراب كلمة «تلميذانِ» في جملة: «نجحَ تلميذانِ مجتهدانِ»؟',
+                options: ['فاعل مرفوع بالضمة', 'فاعل مرفوع بالألف لأنه مثنى', 'مفعول به منصوب بالياء', 'خبر مرفوع بالألف'],
+                correct: 1,
+                exp: 'ممتاز! المثنى يُرفع بالألف، فـ «تلميذان» فاعل مرفوع وعلامة رفعه الألف لأنه مثنى.'
+            },
+            {
+                q: 'أي من الكلمات التالية تُعد «جمع تكسير»؟',
+                options: ['معلمون', 'طالبات', 'مدارس', 'مهندسين'],
+                correct: 2,
+                exp: 'صحيح! «مدارس» جمع تكسير لأن صورة مفرده (مدرسة) تغيرت عند الجمع.'
+            },
+            {
+                q: 'في جملة: «أقبلَ التلميذُ يبتسمُ»، ما محل جملة «يبتسمُ» من الإعراب؟',
+                options: ['في محل رفع نعت', 'في محل نصب حال', 'في محل رفع خبر', 'في محل جر مضاف إليه'],
+                correct: 1,
+                exp: 'رائع! القاعدة تقول: الجمل بعد المعارف أحوال، و«التلميذُ» معرفة، فجملة «يبتسمُ» في محل نصب حال.'
+            },
+            {
+                q: 'ما هو المحسن البديعي في قولنا: «الليلُ والنهارُ»؟',
+                options: ['طباق إيجاب', 'طباق سلب', 'سجع', 'مقابلة'],
+                correct: 0,
+                exp: 'مبدع! «الليل» عكس «النهار»، والجمع بين الكلمة وضدها يسمى طباق إيجاب.'
+            }
+        ];
+
+        // State
+        let activeLevel = 'all';
+        let activeFreeCat = 'all';
+        let searchQuery = '';
+        let selectedProduct = null;
+        let currentQ = 0;
+        let score = 0;
+        let answered = false;
+
+        // Render Free Lessons
+        function renderFreeLessons() {
+            const grid = document.getElementById('freeGrid');
+            const filtered = freeLessons.filter(item => {
+                const matchLevel = activeLevel === 'all' || item.level === activeLevel || (activeLevel === 'teachers' && (item.cat === 'guide' || item.cat === 'strategy'));
+                const matchCat = activeFreeCat === 'all' || item.cat === activeFreeCat;
+                const matchSearch = item.title.includes(searchQuery) || item.desc.includes(searchQuery) || item.category.includes(searchQuery);
+                return matchLevel && matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 bg-white rounded-2xl border border-dashed border-rose-200 text-slate-500">لا توجد موارد مجانية مطابقة لبحثك حالياً.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <article class="floral-card rounded-2xl border border-rose-100 p-5 shadow-sm hover:shadow-md hover:border-rose-300 transition-all flex flex-col">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-roseTint text-roseDeep">${item.levelLabel}</span>
+                        <span class="text-xs font-semibold text-rose-500">${item.category}</span>
+                    </div>
+                    <h4 class="font-extrabold text-slate-900 text-base mb-2 leading-snug">${item.title}</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed flex-1 mb-5">${item.desc}</p>
+                    <button onclick="openLessonModal(${item.id})" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rosePrimary text-roseDeep hover:text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-eye"></i>
+                        عرض وتحميل مجاناً
+                    </button>
+                </article>
+            `).join('');
+        }
+
+        // Render Free Videos
+        function renderVideos() {
+            const grid = document.getElementById('videosGrid');
+            grid.innerHTML = freeVideos.map(v => `
+                <article class="bg-white rounded-2xl border border-rose-100 overflow-hidden shadow-sm hover:shadow-md transition-all group">
+                    <div onclick="showToast('معاينة الفيديو: ${v.title}')" class="cursor-pointer aspect-video bg-gradient-to-br from-roseDeep via-rosePrimary to-roseLight flex items-center justify-center relative text-white">
+                        <div class="w-12 h-12 rounded-full bg-white/25 backdrop-blur-sm flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-play mr-0.5"></i>
+                        </div>
+                        <span class="absolute bottom-2 left-2 text-[11px] font-bold bg-black/50 px-2 py-0.5 rounded-md">${v.duration}</span>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-[11px] font-bold text-rosePrimary">${v.level}</span>
+                        <h4 class="font-extrabold text-slate-900 text-sm mt-1 leading-snug">${v.title}</h4>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Render Educational Stories
+        function renderStories() {
+            const grid = document.getElementById('storiesGrid');
+            grid.innerHTML = educationalStories.map(s => `
+                <article class="bg-white rounded-2xl border border-rose-100 p-6 shadow-sm hover:shadow-md transition-all flex flex-col">
+                    <span class="inline-block w-fit text-xs font-bold px-3 py-1 rounded-full bg-roseTint text-roseDeep mb-3">${s.tag}</span>
+                    <h4 class="font-extrabold text-slate-900 text-lg mb-2">${s.title}</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed flex-1 mb-4">${s.summary}</p>
+                    <button onclick="showToast('سيتم إضافة النص الكامل للقصة قريباً 🌸')" class="text-sm font-bold text-rosePrimary hover:text-roseDeep flex items-center gap-1.5">
+                        اقرأ القصة <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </button>
+                </article>
+            `).join('');
+        }
+
+        // Render FAQ
+        function renderFaq() {
+            const list = document.getElementById('faqList');
+            list.innerHTML = faqItems.map((item, idx) => `
+                <div class="bg-white rounded-2xl border border-rose-100 shadow-sm overflow-hidden">
+                    <button onclick="toggleFaq(${idx})" class="w-full px-6 py-4 text-right flex items-center justify-between gap-4 font-extrabold text-slate-900 text-sm sm:text-base hover:bg-rose-50/50 transition-colors">
+                        <span>${item.q}</span>
+                        <i id="faqIcon-${idx}" class="fa-solid fa-chevron-down text-rosePrimary text-xs transition-transform"></i>
+                    </button>
+                    <div id="faqAns-${idx}" class="hidden px-6 pb-4 text-sm text-slate-600 leading-relaxed border-t border-rose-50 pt-3">
+                        ${item.a}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleFaq(idx) {
+            const ans = document.getElementById(`faqAns-${idx}`);
+            const icon = document.getElementById(`faqIcon-${idx}`);
+            ans.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // Render Store Products
+        function renderStore() {
+            const grid = document.getElementById('storeGrid');
+            const filtered = storeProducts.filter(item => {
+                const matchLevel = activeLevel === 'all' || item.level === 'all' || item.level === activeLevel || (activeLevel === 'teachers' && item.badge === 'للأساتذة');
+                const matchSearch = item.title.includes(searchQuery) || item.desc.includes(searchQuery);
+                return matchLevel && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 bg-white rounded-2xl border border-dashed border-rose-200 text-slate-500">لا توجد منتجات رقمية مطابقة لهذا التصنيف حالياً.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(prod => `
+                <article class="bg-white rounded-3xl border border-rose-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col">
+                    <div class="bg-gradient-to-l from-rose-100 via-pink-50 to-rose-50 p-5 border-b border-rose-100 flex items-center justify-between">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-white text-roseDeep border border-rose-200 shadow-sm">${prod.badge}</span>
+                        <span class="text-xs font-bold text-rose-600">${prod.levelLabel}</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="w-12 h-12 rounded-2xl bg-roseTint text-rosePrimary flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-file-pdf"></i>
+                        </div>
+                        <h4 class="font-extrabold text-slate-900 text-base sm:text-lg mb-2 leading-snug">${prod.title}</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed flex-1 mb-5">${prod.desc}</p>
+                        <div class="flex items-center justify-between mb-4 pt-3 border-t border-rose-100">
+                            <span class="text-xs font-bold text-slate-500">السعر:</span>
+                            <span class="text-xl font-extrabold text-roseDeep">${prod.price} دج</span>
+                        </div>
+                        <button onclick="openOrderModal(${prod.id})" class="w-full py-3 rounded-2xl bg-gradient-to-l from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 text-white font-bold text-sm shadow-md shadow-emerald-100 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            شراء وطلب عبر واتساب
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Quiz Functions
+        function renderQuiz() {
+            const container = document.getElementById('quizContent');
+            document.getElementById('quizScoreBadge').textContent = score;
+
+            if (currentQ >= quizQuestions.length) {
+                document.getElementById('quizProgressText').textContent = 'اكتمل الاختبار 🌸';
+                document.getElementById('quizProgressBar').style.width = '100%';
+                const pct = Math.round((score / quizQuestions.length) * 100);
+                container.innerHTML = `
+                    <div class="text-center py-6">
+                        <div class="w-20 h-20 rounded-full bg-roseTint text-rosePrimary flex items-center justify-center text-3xl mx-auto mb-4">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h4 class="text-2xl font-extrabold text-slate-900 mb-2">أحسنتِ / أحسنتَ! نتيجة رائعة 🌸</h4>
+                        <p class="text-slate-600 mb-6">حصلت على <strong>${score} من ${quizQuestions.length}</strong> (${pct}%)</p>
+                        <button onclick="restartQuiz()" class="px-8 py-3 rounded-xl bg-rosePrimary hover:bg-roseDeep text-white font-bold transition-colors">
+                            <i class="fa-solid fa-rotate-right ml-1"></i> إعادة الاختبار
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const q = quizQuestions[currentQ];
+            document.getElementById('quizProgressText').textContent = `السؤال ${currentQ + 1} من ${quizQuestions.length}`;
+            document.getElementById('quizProgressBar').style.width = `${((currentQ + 1) / quizQuestions.length) * 100}%`;
+
+            container.innerHTML = `
+                <h4 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-6">${q.q}</h4>
+                <div class="grid gap-3">
+                    ${q.options.map((opt, idx) => `
+                        <button onclick="selectAnswer(${idx})" class="quiz-opt w-full text-right p-4 rounded-xl border-2 border-rose-100 hover:border-rosePrimary hover:bg-rose-50 font-bold text-slate-700 transition-all">
+                            ${opt}
+                        </button>
+                    `).join('')}
+                </div>
+                <div id="quizFeedback" class="hidden mt-5 p-4 rounded-xl text-sm leading-relaxed"></div>
+                <div class="mt-6 flex justify-end">
+                    <button id="nextQBtn" onclick="nextQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-rosePrimary hover:bg-roseDeep text-white font-bold text-sm transition-colors">
+                        السؤال التالي <i class="fa-solid fa-arrow-left mr-1"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function selectAnswer(idx) {
+            if (answered) return;
+            answered = true;
+            const q = quizQuestions[currentQ];
+            const btns = document.querySelectorAll('.quiz-opt');
+            const fb = document.getElementById('quizFeedback');
+
+            btns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === q.correct) {
+                    b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+                } else if (i === idx && i !== q.correct) {
+                    b.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-800');
+                }
+            });
+
+            if (idx === q.correct) {
+                score++;
+                document.getElementById('quizScoreBadge').textContent = score;
+                fb.className = 'mt-5 p-4 rounded-xl text-sm leading-relaxed bg-emerald-50 text-emerald-900 border border-emerald-200';
+                fb.innerHTML = `<strong>🌸 إجابة صحيحة!</strong> ${q.exp}`;
+            } else {
+                fb.className = 'mt-5 p-4 rounded-xl text-sm leading-relaxed bg-rose-50 text-rose-900 border border-rose-200';
+                fb.innerHTML = `<strong><i class="fa-solid fa-circle-info ml-1"></i>حاول مرة أخرى!</strong> ${q.exp}`;
+            }
+            document.getElementById('nextQBtn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            answered = false;
+            renderQuiz();
+        }
+
+        function restartQuiz() {
+            currentQ = 0;
+            score = 0;
+            answered = false;
+            renderQuiz();
+        }
+
+        // Modals
+        function openLessonModal(id) {
+            const lesson = freeLessons.find(l => l.id === id);
+            if (!lesson) return;
+            document.getElementById('lessonModalTag').textContent = `${lesson.levelLabel} • ${lesson.category}`;
+            document.getElementById('lessonModalTitle').textContent = lesson.title;
+            document.getElementById('lessonModalContent').textContent = lesson.notes;
+            const m = document.getElementById('lessonModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeLessonModal() {
+            const m = document.getElementById('lessonModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function openOrderModal(prodId) {
+            const prod = storeProducts.find(p => p.id === prodId);
+            if (!prod) return;
+            selectedProduct = prod;
+            document.getElementById('orderProductName').textContent = prod.title;
+            document.getElementById('orderProductPrice').textContent = `${prod.price} دج`;
+            const m = document.getElementById('orderModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeOrderModal() {
+            const m = document.getElementById('orderModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        // Copy BaridiMob RIP
+        function copyRip(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast('تم نسخ رقم RIP بنجاح!');
+                }).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('تم نسخ رقم RIP بنجاح!');
+        }
+
+        // Send WhatsApp Order
+        function sendWhatsAppOrder() {
+            if (!selectedProduct) return;
+            const name = document.getElementById('buyerName').value.trim();
+            const level = document.getElementById('buyerLevel').value;
+            const note = document.getElementById('buyerNote').value.trim();
+
+            if (!name) {
+                showToast('الرجاء كتابة الاسم واللقب أولاً');
+                document.getElementById('buyerName').focus();
+                return;
+            }
+
+            let message = `السلام عليكم أستاذة ابتسام بلقاسم 🌸\n`;
+            message += `أرغب في طلب المنتج الرقمي التالي:\n`;
+            message += `📘 *المنتج:* ${selectedProduct.title}\n`;
+            message += `💰 *السعر:* ${selectedProduct.price} دج\n`;
+            message += `💳 *تم التحويل إلى الحساب:* ${PAYMENT_ACCOUNT}\n`;
+            message += `👤 *الاسم:* ${name}\n`;
+            message += `🎓 *المستوى/الصفة:* ${level}\n`;
+            if (note) {
+                message += `📝 *ملاحظة:* ${note}\n`;
+            }
+            message += `✅ سأقوم بإرفاق صورة إيصال الدفع الآن.`;
+            const url = `https://wa.me/${TEACHER_WHATSAPP}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // Toast
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // Events
+        document.querySelectorAll('.level-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.level-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                activeLevel = tab.dataset.level;
+                renderFreeLessons();
+                renderStore();
+            });
+        });
+
+        document.querySelectorAll('.free-cat-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.free-cat-tab').forEach(t => {
+                    t.className = 'free-cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-roseDeep border border-rose-200 hover:bg-rose-50 transition-all';
+                });
+                tab.className = 'free-cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rosePrimary text-white shadow-sm transition-all';
+                activeFreeCat = tab.dataset.cat;
+                renderFreeLessons();
+            });
+        });
+
+        document.getElementById('lessonModal').addEventListener('click', (e) => {
+            if (e.target.id === 'lessonModal') closeLessonModal();
+        });
+
+        document.getElementById('orderModal').addEventListener('click', (e) => {
+            if (e.target.id === 'orderModal') closeOrderModal();
+        });
+
+        // Init
+        renderFreeLessons();
+        renderVideos();
+        renderStories();
+        renderFaq();
+        renderStore();
+        renderQuiz();
+    </script>
+</body>
+</html>
